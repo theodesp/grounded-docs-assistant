@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docs-assistant"
+version = "0.1.0"
+description = "Answers questions only from your own documents, with citations. Refuses when the documents don't cover the question."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "chromadb>=1,<2",
+    "pypdf>=5,<7",
+    "anthropic>=2.20,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "ruff", "mypy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.mypy]
+ignore_missing_imports = true
+files = ["src"]
